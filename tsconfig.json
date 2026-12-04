@@ -10,11 +10,5 @@
     "sourceMap": true
   },
   "include": ["./**/*.ts", "jest.setup.js"],
-  "exclude": [
-    "node_modules",
-    "coverage",
-    "cypress",
-    "./**/*.test.ts",
-    "src/frontend"
-  ]
+  "exclude": ["node_modules", "coverage", "cypress", "src/frontend"]
 }
