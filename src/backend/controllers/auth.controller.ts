@@ -3,6 +3,7 @@ import { Route } from '../constants/routes'
 import log from '../utils/logging'
 import { SignonProfileData } from '../constants/types'
 import sessionStore, { SessionStore } from '../services/sessionStore'
+import escapeHtml from 'escape-html'
 
 class AuthController {
   public loginSuccessRedirect: RequestHandler = (req, res) =>
@@ -17,7 +18,9 @@ class AuthController {
       return res.status(200).send("Couldn't log out user")
     }
     return res.send(
-      `User logged out of GovSearch successfully. UserId = ${userId}`
+      `User logged out of GovSearch successfully. UserId = ${escapeHtml(
+        userId
+      )}`
     )
   }
 
@@ -30,7 +33,7 @@ class AuthController {
 
     log.info(
       { headers, params, body, query },
-      `Updating permissions for user ${userId}`
+      `Updating permissions for user ${escapeHtml(userId)}`
     )
 
     try {
@@ -38,7 +41,7 @@ class AuthController {
         userId,
         body as SignonProfileData
       )
-      log.debug(`Updated permissions for user ${userId}`)
+      log.debug(`Updated permissions for user ${escapeHtml(userId)}`)
     } catch (error) {
       log.error('Failed updating user permissions')
       log.error(error)

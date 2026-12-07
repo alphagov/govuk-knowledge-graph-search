@@ -3,6 +3,7 @@ import crypto from 'crypto'
 import sessionStore, { SessionStore } from '../services/sessionStore'
 import log from '../utils/logging'
 import { REDIS_PREFIX } from '../constants/environments'
+import escapeHtml from 'escape-html'
 
 export function generateSessionId(req: e.Request) {
   const sessionId = crypto.randomUUID()
@@ -14,7 +15,7 @@ export function generateSessionId(req: e.Request) {
   if (req.user) {
     log.debug('User found on request')
     const { uid: userId } = (req.user as any)?.profileData?.user || {}
-    log.debug(`Creating session ${sessionId} for user ${userId}`)
+    log.debug(`Creating session ${sessionId} for user ${escapeHtml(userId)}`)
     ;(sessionStore as SessionStore).addSessionToUserSet(userId, sessionId)
   }
 

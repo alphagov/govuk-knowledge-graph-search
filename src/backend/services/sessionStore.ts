@@ -6,6 +6,7 @@ import { REDIS_PREFIX } from '../constants/environments'
 import { SignonProfileData } from '../constants/types'
 import { makeSessionKey, makeSessionSetKey } from '../utils/auth'
 import log from '../utils/logging'
+import escapeHtml from 'escape-html'
 
 export class SessionNotFoundError extends Error {
   constructor(message: string) {
@@ -87,12 +88,14 @@ export class SessionStore {
       await this._redis.sAdd(key, sessionId)
     } catch (error) {
       log.error(
-        `ERROR - could not append session ${sessionId} to user ${userId}`
+        `ERROR - could not append session ${sessionId} to user ${escapeHtml(
+          userId
+        )}`
       )
       throw error
     }
 
-    log.debug(`Session ${sessionId} appended to user ${userId}`)
+    log.debug(`Session ${sessionId} appended to user ${escapeHtml(userId)}`)
   }
 
   public async destroySession(sessionId: string): Promise<void> {
@@ -112,7 +115,7 @@ export class SessionStore {
   public async destroySessionsForUserId(userId: string): Promise<void> {
     await this.ensureRedisConnection()
 
-    log.debug(`Destroying sessions for user ${userId}`)
+    log.debug(`Destroying sessions for user ${escapeHtml(userId)}`)
 
     const key = makeSessionSetKey(userId)
     let count = 0
@@ -125,11 +128,13 @@ export class SessionStore {
         count++
       }
     } catch (error) {
-      log.error(`ERROR - could not destroy sessions for user ${userId}`)
+      log.error(
+        `ERROR - could not destroy sessions for user ${escapeHtml(userId)}`
+      )
       throw error
     }
 
-    log.debug(`${count} sessions destroyed for user ${userId}`)
+    log.debug(`${count} sessions destroyed for user ${escapeHtml(userId)}`)
   }
 
   public async updateSessionPermissions(
