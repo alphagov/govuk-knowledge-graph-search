@@ -13,7 +13,7 @@ class SearchAPIController {
       res.send(response)
     } catch (e) {
       log.error({ error: e }, 'ERROR fetching init data')
-      res.status(500).send(e)
+      res.status(500).send('An exception occurred')
     }
   }
 
@@ -33,7 +33,7 @@ class SearchAPIController {
       res.send(data)
     } catch (e: any) {
       log.error({ error: e }, 'ERROR fetching search data')
-      res.status(500).send(e)
+      res.status(500).send('An exception occurred')
     }
   }
 }

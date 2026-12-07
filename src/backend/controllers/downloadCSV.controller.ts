@@ -15,7 +15,7 @@ class DownloadCSVController {
       res.send(csvData)
     } catch (error) {
       log.error(error, '/csv fail')
-      res.status(500).send(error)
+      res.status(500).send('An exception occurred')
     }
   }
 }
