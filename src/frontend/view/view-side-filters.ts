@@ -8,6 +8,7 @@ import {
 import { state } from '../state'
 import { languageName } from '../../common/utils/lang'
 import { formatDocumentType, formatPublishingApp } from '../utils/formatters'
+import escapeHtml from 'escape-html'
 
 const viewEnableCaseSensitive = () => `
 <div class="govuk-form-group side-filter-case-sensitive">
@@ -82,7 +83,9 @@ const viewExcludeWords = () => `
   <label class="govuk-label govuk-label--s" for="side-filters-excluded-keywords">
     Excluding these words
   </label>
-  <input class="govuk-input" id="side-filters-excluded-keywords" name="side-filters-excluded-keywords" type="text" value="${state.searchParams.excludedWords}">
+  <input class="govuk-input" id="side-filters-excluded-keywords" name="side-filters-excluded-keywords" type="text" value="${escapeHtml(
+    state.searchParams.excludedWords
+  )}">
 </div>
 `
 
