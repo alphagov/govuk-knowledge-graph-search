@@ -9,6 +9,7 @@ import {
   PoliticalStatus,
   SearchType,
 } from '../../common/types/search-api-types'
+import escapeHtml from 'escape-html'
 
 const viewSearchPanel = () => {
   const { searchType } = state.searchParams
@@ -793,7 +794,9 @@ const viewExclusionsInput = () => `
   <label class="govuk-label govuk-label--s" for="search-filters-excluded-keywords">
     Excluding these words
   </label>
-  <input class="govuk-input" id="search-filters-excluded-keywords" name="search-filters-excluded-keywords" type="text" value="${state.searchParams.excludedWords}">
+  <input class="govuk-input" id="search-filters-excluded-keywords" name="search-filters-excluded-keywords" type="text" value="${escapeHtml(
+    state.searchParams.excludedWords
+  )}">
 </div>
 `
 
