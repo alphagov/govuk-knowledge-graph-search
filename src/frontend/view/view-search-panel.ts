@@ -579,7 +579,7 @@ const viewMainLinkSearch = () => `
         class="govuk-input"
         id="search-filters-link-search"
         ${state.waiting && 'disabled="disabled"'}
-        value="${state.searchParams.linkSearchUrl}"
+        value="${escapeHtml(state.searchParams.linkSearchUrl)}"
      />
   </div>
 `
@@ -592,7 +592,9 @@ const viewLinkSearchInput = () => `
   <div class="govuk-hint">
       Use full or partial URLs for example, https://www.gov.uk/tax-codes or tax-codes
     </div>
-  <input class="govuk-input" id="search-filters-link-search" name="search-filters-link-search" type="text" value="${state.searchParams.linkSearchUrl}">
+  <input class="govuk-input" id="search-filters-link-search" name="search-filters-link-search" type="text" value="${escapeHtml(
+    state.searchParams.linkSearchUrl
+  )}">
 </div>
 `
 
@@ -620,7 +622,7 @@ const viewMainPhoneNumberSearch = function (): string {
           }"
           id="search-filters-phone-number-search"
           ${state.waiting && 'disabled="disabled"'}
-          value="${state.searchParams.phoneNumber}"
+          value="${escapeHtml(state.searchParams.phoneNumber)}"
        />
     </div>
   `
@@ -649,7 +651,7 @@ const viewPhoneNumberSearchInput = () => `
       name="search-filters-phone-number-search"
       type="text"
       ${state.waiting && 'disabled="disabled"'}
-      value="${state.searchParams.phoneNumber}"
+      value="${escapeHtml(state.searchParams.phoneNumber)}"
    />
 </div>
 `
