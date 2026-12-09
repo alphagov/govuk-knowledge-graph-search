@@ -118,7 +118,9 @@ describe('Auth Controller', () => {
 
       await controller.loginSuccessRedirect(mockRequest, mockResponse, mockNext)
 
-      expect(mockResponse.redirect).toHaveBeenCalledWith(Route.search)
+      expect(
+        mockResponse.redirect as (url: string) => void
+      ).toHaveBeenCalledWith(Route.search)
     })
   })
 })
