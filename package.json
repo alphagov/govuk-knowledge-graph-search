@@ -40,7 +40,7 @@
     "@types/google-libphonenumber": "^7.4.30",
     "@types/node": "^18.11.14",
     "accessible-autocomplete": "^2.0.4",
-    "axios": "^1.21.1",
+    "axios": "^1.22.0",
     "ci": "^2.3.0",
     "connect-redis": "^10.0.0",
     "cookie-parser": "^1.4.7",
