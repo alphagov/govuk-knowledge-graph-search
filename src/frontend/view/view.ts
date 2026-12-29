@@ -14,6 +14,7 @@ import {
   SearchType,
   UrlParams,
 } from '../../common/types/search-api-types'
+import escapeHtml from 'escape-html'
 
 declare const window: any
 
@@ -26,9 +27,10 @@ const view = () => {
     : serviceName
   const pageContent: HTMLElement | null = id('page-content')
   if (pageContent) {
-    state.systemErrorText
-      ? (pageContent.innerHTML = `${viewDataBaseError()}`)
-      : (pageContent.innerHTML = `
+    const databaseError = state.systemErrorText ? viewDataBaseError() : ''
+    const pageContentHtml = state.systemErrorText
+      ? databaseError
+      : `
       <div class="govuk-main-wrapper govuk-!-padding-top-0" id="main-content">
         ${viewErrorBanner()}
         <div class="govuk-tabs" data-module="govuk-tabs" id="govuk-tabs">
@@ -39,7 +41,10 @@ const view = () => {
           Searches do not include GitHub smart answers or service domains.
           Page views depend on cookie consent. Data can be up to 24 hours delayed.
         </div>
-      </div>`)
+      </div>`
+
+    pageContent.textContent = ''
+    pageContent.insertAdjacentHTML('afterbegin', pageContentHtml)
   }
 
   createAgGrid()
@@ -434,7 +439,9 @@ const viewNoResults = () => {
       )}
       ${
         newUrl
-          ? `<p>Try searching for <a href="${newUrl}" class="govuk-link">any of your keywords</a>.</p>`
+          ? `<p>Try searching for <a href="${escapeHtml(
+              newUrl
+            )}" class="govuk-link">any of your keywords</a>.</p>`
           : '<p>Try a different keyword or adjust your filters.</p>'
       }
       <button class="govuk-button govuk-button--secondary" id="new-search-btn">New search</button>

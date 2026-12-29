@@ -167,6 +167,34 @@ describe('queryDescription', () => {
     expect(description).not.toContain('<b>')
   })
 
+  it('should escape HTML in user-provided keywords', () => {
+    const params = {
+      searchParams: makeParams({
+        selectedWords: '<img src=x onerror=alert(1)>',
+      }),
+      includeMarkup: true,
+    }
+
+    const description = queryDescription(params)
+    expect(description).toContain('&lt;img')
+    expect(description).toContain('&gt;')
+    expect(description).not.toContain('<img')
+  })
+
+  it('should escape HTML even when markup is disabled', () => {
+    const params = {
+      searchParams: makeParams({
+        phoneNumber: '<img src=x onerror=alert(1)>',
+      }),
+      includeMarkup: false,
+    }
+
+    const description = queryDescription(params)
+    expect(description).toContain('&lt;img')
+    expect(description).toContain('&gt;')
+    expect(description).not.toContain('<img')
+  })
+
   it('should handle multiple clauses', () => {
     const params = {
       searchParams: makeParams({

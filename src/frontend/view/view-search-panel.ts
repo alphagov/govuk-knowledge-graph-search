@@ -349,11 +349,11 @@ const viewPublishingOrgSelector = () => {
     .sort()
     .map(
       (organisation) =>
-        `<option value="${organisation}" ${
+        `<option value="${escapeHtml(organisation)}" ${
           state.searchParams.publishingOrganisation === organisation
             ? 'selected'
             : ''
-        }>${organisation}</option>`
+        }>${escapeHtml(organisation)}</option>`
     )
     .join('')
   return `
@@ -379,11 +379,11 @@ const viewPublishingOrganisation = () => {
     .sort()
     .map(
       (organisation) =>
-        `<option value="${organisation}" ${
+        `<option value="${escapeHtml(organisation)}" ${
           state.searchParams.publishingOrganisation === organisation
             ? 'selected'
             : ''
-        }>${organisation}</option>`
+        }>${escapeHtml(organisation)}</option>`
     )
     .join('')
 
@@ -424,11 +424,11 @@ const viewDocumentType = () => {
           .sort()
           .map(
             (documentType) =>
-              `<option value="${documentType}" ${
+              `<option value="${escapeHtml(documentType)}" ${
                 state.searchParams.documentType === documentType
                   ? 'selected'
                   : ''
-              }>${(
+              }>${escapeHtml(
                 documentType.charAt(0).toUpperCase() + documentType.slice(1)
               ).replace(/_/g, ' ')}</option>`
           )
@@ -458,9 +458,9 @@ const viewGovernmentSelector = () => {
           .sort()
           .map(
             (government) =>
-              `<option value="${government}" ${
+              `<option value="${escapeHtml(government)}" ${
                 state.searchParams.government === government ? 'selected' : ''
-              }>${government}</option>`
+              }>${escapeHtml(government)}</option>`
           )
       )}
         </select>
@@ -481,9 +481,9 @@ const viewTaxonSelector = () => `
         .sort()
         .map(
           (taxon) =>
-            `<option value="${taxon}" ${
+            `<option value="${escapeHtml(taxon)}" ${
               state.searchParams.taxon === taxon ? 'selected' : ''
-            }>${taxon}</option>`
+            }>${escapeHtml(taxon)}</option>`
         )
         .join('')}
         </select>
@@ -502,9 +502,9 @@ const viewPersonSelector = () => `
         .sort()
         .map(
           (person) =>
-            `<option value="${person}" ${
+            `<option value="${escapeHtml(person)}" ${
               state.searchParams.associatedPerson === person ? 'selected' : ''
-            }>${person}</option>`
+            }>${escapeHtml(person)}</option>`
         )
         .join('')}
         </select>
@@ -544,9 +544,9 @@ const viewLanguageSelector = () => `
       } id="search-filters-language" class="autocomplete__input autocomplete__input--default" name="search-filters-language">
       ${state.locales.map(
         (code) =>
-          `<option value="${code}" ${
+          `<option value="${escapeHtml(code)}" ${
             state.searchParams.language === languageName(code) ? 'selected' : ''
-          }>${languageName(code)}</option>`
+          }>${escapeHtml(languageName(code))}</option>`
       )}
         </select>
     </div>`
@@ -743,11 +743,11 @@ const viewPublishingAppSelector = () => `
           .sort()
           .map(
             (publishingApp) =>
-              `<option value="${publishingApp}" ${
+              `<option value="${escapeHtml(publishingApp)}" ${
                 state.searchParams.publishingApp === publishingApp
                   ? 'selected'
                   : ''
-              }>${formatPublishingApp(publishingApp)}</option>`
+              }>${escapeHtml(formatPublishingApp(publishingApp))}</option>`
           )}
         </select>
     </div>`
